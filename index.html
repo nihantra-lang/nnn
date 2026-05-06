@@ -1,0 +1,366 @@
+
+<h2 class="sr-only">LE to Niti Cost Analysis Dashboard — FY 2025-26 and April 2026, showing salary and admin costs month-wise including April 2026 in all charts.</h2>
+
+<style>
+  .dash { font-family: 'Georgia', serif; padding: 0 0 2rem; }
+  .dash-header { border-bottom: 1.5px solid var(--color-border-tertiary); padding-bottom: 12px; margin-bottom: 20px; }
+  .dash-title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 2px; }
+  .dash-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0; font-family: var(--font-sans); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; }
+  .kpi-label { font-size: 11px; color: var(--color-text-secondary); font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 6px; }
+  .kpi-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin: 0; font-family: var(--font-sans); }
+  .kpi-sub { font-size: 11px; color: var(--color-text-secondary); font-family: var(--font-sans); margin: 4px 0 0; }
+  .section-label { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 10px; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .chart-box { padding: 16px 16px 12px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); }
+  .chart-box-full { padding: 16px 16px 12px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 20px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 12px; color: var(--color-text-secondary); font-family: var(--font-sans); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: var(--font-sans); }
+  .tbl th { font-weight: 500; color: var(--color-text-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); padding: 6px 8px; text-align: right; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .tbl th:first-child { text-align: left; }
+  .tbl td { padding: 6px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); text-align: right; color: var(--color-text-primary); }
+  .tbl td:first-child { text-align: left; color: var(--color-text-secondary); }
+  .tbl .total-row td { font-weight: 500; background: var(--color-background-secondary); }
+  .tbl .apr26-row td { font-weight: 500; background: #FAEEDA; color: #633806; }
+  .tbl .apr26-row td:first-child { color: #633806; }
+  .badge { display: inline-block; font-size: 10px; font-family: var(--font-sans); padding: 2px 7px; border-radius: 20px; font-weight: 500; }
+  .badge-teal { background: #E1F5EE; color: #0F6E56; }
+  .badge-amber { background: #FAEEDA; color: #854F0B; }
+  .insight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .insight-card { padding: 14px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); }
+  .ins-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); font-family: var(--font-sans); margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .ins-val { font-size: 18px; font-weight: 500; color: var(--color-text-primary); font-family: var(--font-sans); margin: 0 0 4px; }
+  .ins-note { font-size: 11px; color: var(--color-text-secondary); font-family: var(--font-sans); margin: 0; }
+  .yr-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  .yr-card { padding: 16px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); }
+  .yr-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); font-family: var(--font-sans); margin: 0 0 12px; border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 8px; }
+  .yr-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: var(--font-sans); }
+  .yr-lbl { font-size: 12px; color: var(--color-text-secondary); }
+  .yr-num { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .bar-wrap { height: 8px; background: var(--color-background-secondary); border-radius: 4px; margin-bottom: 12px; overflow: hidden; }
+  .bar-fill-s { height: 100%; background: #378ADD; border-radius: 4px; }
+  .bar-fill-a { height: 100%; background: #EF9F27; border-radius: 4px; }
+  .divider-line { border: none; border-top: 0.5px dashed var(--color-border-tertiary); margin: 4px 0 8px; }
+</style>
+
+<div class="dash">
+  <div class="dash-header">
+    <p class="dash-title">LE → Niti Cost Analysis Dashboard</p>
+    <p class="dash-sub">FY 2025–26 (Apr 25 – Mar 26) &nbsp;+&nbsp; Apr 2026 (FY27 start) &nbsp;|&nbsp; Salary Cost + Admin Cost</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <p class="kpi-label">FY26 Total Cost</p>
+      <p class="kpi-val">₹67.7L</p>
+      <p class="kpi-sub">Apr 25 – Mar 26 (12 months)</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">FY26 Salary Cost</p>
+      <p class="kpi-val">₹51.8L</p>
+      <p class="kpi-sub">76.6% of FY26 total</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">FY26 Admin Cost</p>
+      <p class="kpi-val">₹15.8L</p>
+      <p class="kpi-sub">23.4% of FY26 total</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">Apr-26 Total (FY27)</p>
+      <p class="kpi-val">₹5.45L</p>
+      <p class="kpi-sub">Admin 54.5% — structural shift</p>
+    </div>
+  </div>
+
+  <div class="section-label">Monthly stacked cost — FY 2025-26 + Apr 2026</div>
+  <div class="legend">
+    <span><span class="leg-dot" style="background:#378ADD;"></span>Salary Cost (FY26)</span>
+    <span><span class="leg-dot" style="background:#EF9F27;"></span>Admin Cost (FY26)</span>
+    <span><span class="leg-dot" style="background:#2255AA; opacity:0.5;"></span>Salary Cost (Apr-26)</span>
+    <span><span class="leg-dot" style="background:#BA7517; opacity:0.6;"></span>Admin Cost (Apr-26)</span>
+  </div>
+  <div class="chart-box-full">
+    <div style="position: relative; width: 100%; height: 300px;">
+      <canvas id="stackedBar" role="img" aria-label="Stacked bar chart showing monthly salary and admin cost from April 2025 to April 2026">Monthly salary and admin cost Apr-25 to Apr-26.</canvas>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-box">
+      <div class="section-label">Salary vs Admin split (FY26)</div>
+      <div style="position: relative; width: 100%; height: 210px;">
+        <canvas id="donutChart" role="img" aria-label="Donut chart showing 76.6% salary and 23.4% admin for FY26">Salary 76.6%, Admin 23.4%.</canvas>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="section-label">Salary vs Admin split (Apr-26)</div>
+      <div style="position: relative; width: 100%; height: 210px;">
+        <canvas id="donutApr26" role="img" aria-label="Donut chart showing 45.5% salary and 54.5% admin for April 2026">Salary 45.5%, Admin 54.5%.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Admin cost trend — all 13 months (Apr 25 → Apr 26)</div>
+  <div class="chart-box-full">
+    <div style="position: relative; width: 100%; height: 240px;">
+      <canvas id="adminLine" role="img" aria-label="Line chart showing admin cost rising from 1.1L in April 2025 to 2.97L in April 2026">Admin cost trend Apr-25 to Apr-26.</canvas>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-box">
+      <div class="section-label">Salary cost trend — all 13 months</div>
+      <div style="position: relative; width: 100%; height: 220px;">
+        <canvas id="salaryLine" role="img" aria-label="Line chart showing salary cost across 13 months">Salary cost trend Apr-25 to Apr-26.</canvas>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="section-label">Total cost trend — all 13 months</div>
+      <div style="position: relative; width: 100%; height: 220px;">
+        <canvas id="totalLine" role="img" aria-label="Line chart showing total cost across 13 months">Total cost trend Apr-25 to Apr-26.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Key insights</div>
+  <div class="insight-grid">
+    <div class="insight-card">
+      <p class="ins-title">Peak month (FY26)</p>
+      <p class="ins-val">Dec-25</p>
+      <p class="ins-note">Total ₹7.86L — highest. Salary ₹6.32L + Admin ₹1.54L</p>
+    </div>
+    <div class="insight-card">
+      <p class="ins-title">Lowest month</p>
+      <p class="ins-val">Feb-26</p>
+      <p class="ins-note">Total ₹3.69L — likely partial/adjusted month. Salary ₹1.38L only</p>
+    </div>
+    <div class="insight-card">
+      <p class="ins-title">Admin growth (13 months)</p>
+      <p class="ins-val">+170%</p>
+      <p class="ins-note">Admin rose from ₹1.10L (Apr-25) to ₹2.97L (Apr-26)</p>
+    </div>
+    <div class="insight-card">
+      <p class="ins-title">Avg monthly cost (FY26)</p>
+      <p class="ins-val">₹5.64L</p>
+      <p class="ins-note">Average across 12 months of FY26</p>
+    </div>
+    <div class="insight-card">
+      <p class="ins-title">H1 vs H2 (FY26)</p>
+      <p class="ins-val">₹29.8L / ₹37.9L</p>
+      <p class="ins-note">H2 cost 27% higher — spending accelerated in second half</p>
+    </div>
+    <div class="insight-card">
+      <p class="ins-title">Apr-26 admin flip</p>
+      <p class="ins-val">54.5% admin</p>
+      <p class="ins-note">First month where admin exceeds salary — watch this trend in FY27</p>
+    </div>
+  </div>
+
+  <div class="section-label">Year-wise summary</div>
+  <div class="yr-compare">
+    <div class="yr-card">
+      <p class="yr-title">FY 2025–26 &nbsp;<span class="badge badge-teal">Full Year (12 months)</span></p>
+      <div class="yr-row"><span class="yr-lbl">Salary Cost</span><span class="yr-num">₹51,83,689</span></div>
+      <div class="bar-wrap"><div class="bar-fill-s" style="width:77%"></div></div>
+      <div class="yr-row"><span class="yr-lbl">Admin Cost</span><span class="yr-num">₹15,84,000</span></div>
+      <div class="bar-wrap"><div class="bar-fill-a" style="width:23%"></div></div>
+      <div class="yr-row" style="border-top:0.5px solid var(--color-border-tertiary);padding-top:8px;margin-top:4px;">
+        <span class="yr-lbl" style="font-weight:500;color:var(--color-text-primary);">Total</span>
+        <span class="yr-num" style="font-size:15px;">₹67,67,689</span>
+      </div>
+      <div class="yr-row"><span class="yr-lbl">Salary %</span><span class="yr-num">76.6%</span></div>
+      <div class="yr-row"><span class="yr-lbl">Admin %</span><span class="yr-num">23.4%</span></div>
+      <div class="yr-row"><span class="yr-lbl">Monthly avg</span><span class="yr-num">₹5,63,974</span></div>
+    </div>
+    <div class="yr-card">
+      <p class="yr-title">FY 2026–27 &nbsp;<span class="badge badge-amber">Apr-26 only (1 month)</span></p>
+      <div class="yr-row"><span class="yr-lbl">Salary Cost</span><span class="yr-num">₹2,48,217</span></div>
+      <div class="bar-wrap"><div class="bar-fill-s" style="width:46%"></div></div>
+      <div class="yr-row"><span class="yr-lbl">Admin Cost</span><span class="yr-num">₹2,97,000</span></div>
+      <div class="bar-wrap"><div class="bar-fill-a" style="width:54%"></div></div>
+      <div class="yr-row" style="border-top:0.5px solid var(--color-border-tertiary);padding-top:8px;margin-top:4px;">
+        <span class="yr-lbl" style="font-weight:500;color:var(--color-text-primary);">Total (1 month)</span>
+        <span class="yr-num" style="font-size:15px;">₹5,45,217</span>
+      </div>
+      <div class="yr-row"><span class="yr-lbl">Salary %</span><span class="yr-num">45.5%</span></div>
+      <div class="yr-row"><span class="yr-lbl">Admin %</span><span class="yr-num">54.5%</span></div>
+      <div class="yr-row"><span class="yr-lbl" style="color:#A32D2D;font-size:11px;">⚑ Admin exceeded salary — flag for FY27</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Month-wise data table — all 13 months</div>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th>Salary (₹)</th>
+        <th>Admin (₹)</th>
+        <th>Total (₹)</th>
+        <th>Admin %</th>
+      </tr>
+    </thead>
+    <tbody id="tblBody"></tbody>
+  </table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const months26 = ['Apr-25','May-25','Jun-25','Jul-25','Aug-25','Sep-25','Oct-25','Nov-25','Dec-25','Jan-26','Feb-26','Mar-26'];
+const salary26 = [384138.60,428729.47,492730.87,400481.81,384138.61,390517.24,430287.71,505493.10,632136.88,526562.48,138050.00,470422.30];
+const admin26  = [110000,88000,77000,77000,77000,77000,99000,154000,154000,198000,231000,242000];
+
+const allMonths = [...months26, 'Apr-26'];
+const allSalary = [...salary26, 248217.37];
+const allAdmin  = [...admin26,  297000];
+const allTotal  = allSalary.map((s,i) => s + allAdmin[i]);
+
+function fmt(v) { return '₹' + Math.round(v).toLocaleString('en-IN'); }
+
+const tbody = document.getElementById('tblBody');
+months26.forEach((m,i) => {
+  const adminPct = ((admin26[i]/allTotal[i])*100).toFixed(1);
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${m}</td><td>${fmt(salary26[i])}</td><td>${fmt(admin26[i])}</td><td>${fmt(allTotal[i])}</td><td>${adminPct}%</td>`;
+  tbody.appendChild(tr);
+});
+const totS = salary26.reduce((a,b)=>a+b,0);
+const totA = admin26.reduce((a,b)=>a+b,0);
+const totT = allTotal.slice(0,12).reduce((a,b)=>a+b,0);
+const trTot = document.createElement('tr');
+trTot.className = 'total-row';
+trTot.innerHTML = `<td>FY26 Total</td><td>${fmt(totS)}</td><td>${fmt(totA)}</td><td>${fmt(totT)}</td><td>${((totA/totT)*100).toFixed(1)}%</td>`;
+tbody.appendChild(trTot);
+const trApr = document.createElement('tr');
+trApr.className = 'apr26-row';
+trApr.innerHTML = `<td>Apr-26 (FY27)</td><td>${fmt(248217.37)}</td><td>${fmt(297000)}</td><td>${fmt(545217.37)}</td><td>${((297000/545217.37)*100).toFixed(1)}%</td>`;
+tbody.appendChild(trApr);
+
+const salaryColors = [...Array(12).fill('#378ADD'), 'rgba(34,85,170,0.55)'];
+const adminColors  = [...Array(12).fill('#EF9F27'), 'rgba(186,117,23,0.6)'];
+
+new Chart(document.getElementById('stackedBar'), {
+  type: 'bar',
+  data: {
+    labels: allMonths,
+    datasets: [
+      { label: 'Salary', data: allSalary, backgroundColor: salaryColors, stack: 'a' },
+      { label: 'Admin',  data: allAdmin,  backgroundColor: adminColors,  stack: 'a' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + fmt(ctx.raw) } }
+    },
+    scales: {
+      x: { stacked: true, ticks: { font:{size:11}, autoSkip:false, maxRotation:45 }, grid:{display:false} },
+      y: { stacked: true, ticks: { callback: v => '₹'+(v/100000).toFixed(0)+'L', font:{size:11} }, grid:{color:'rgba(128,128,128,0.1)'} }
+    }
+  }
+});
+
+new Chart(document.getElementById('donutChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Salary 76.6%','Admin 23.4%'],
+    datasets: [{ data:[totS,totA], backgroundColor:['#378ADD','#EF9F27'], borderWidth:0 }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false, cutout:'65%',
+    plugins:{ legend:{ display:true, position:'bottom', labels:{ font:{size:11}, padding:10, boxWidth:10 } } }
+  }
+});
+
+new Chart(document.getElementById('donutApr26'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Salary 45.5%','Admin 54.5%'],
+    datasets: [{ data:[248217.37,297000], backgroundColor:['rgba(34,85,170,0.7)','rgba(186,117,23,0.75)'], borderWidth:0 }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false, cutout:'65%',
+    plugins:{ legend:{ display:true, position:'bottom', labels:{ font:{size:11}, padding:10, boxWidth:10 } } }
+  }
+});
+
+new Chart(document.getElementById('adminLine'), {
+  type: 'line',
+  data: {
+    labels: allMonths,
+    datasets: [{
+      label: 'Admin Cost',
+      data: allAdmin,
+      borderColor: '#EF9F27',
+      backgroundColor: 'rgba(239,159,39,0.10)',
+      fill: true, tension: 0.3, pointRadius: 4,
+      pointBackgroundColor: [...Array(12).fill('#EF9F27'), '#BA7517'],
+      pointBorderColor: [...Array(12).fill('#EF9F27'), '#BA7517'],
+      pointRadius: [...Array(12).fill(3), 6]
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false},
+      tooltip:{ callbacks:{ label: ctx => ' Admin: '+fmt(ctx.raw) } }
+    },
+    scales:{
+      x:{ ticks:{font:{size:10}, autoSkip:false, maxRotation:45}, grid:{display:false} },
+      y:{ ticks:{ callback: v=>'₹'+(v/1000).toFixed(0)+'K', font:{size:10} }, grid:{color:'rgba(128,128,128,0.1)'} }
+    }
+  }
+});
+
+new Chart(document.getElementById('salaryLine'), {
+  type: 'line',
+  data: {
+    labels: allMonths,
+    datasets: [{
+      label: 'Salary Cost',
+      data: allSalary,
+      borderColor: '#378ADD',
+      backgroundColor: 'rgba(55,138,221,0.08)',
+      fill: true, tension: 0.3,
+      pointBackgroundColor: [...Array(12).fill('#378ADD'), 'rgba(34,85,170,0.7)'],
+      pointRadius: [...Array(12).fill(3), 6]
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false},
+      tooltip:{ callbacks:{ label: ctx=>' Salary: '+fmt(ctx.raw) } }
+    },
+    scales:{
+      x:{ ticks:{font:{size:10}, autoSkip:false, maxRotation:45}, grid:{display:false} },
+      y:{ ticks:{ callback: v=>'₹'+(v/100000).toFixed(1)+'L', font:{size:10} }, grid:{color:'rgba(128,128,128,0.1)'} }
+    }
+  }
+});
+
+new Chart(document.getElementById('totalLine'), {
+  type: 'line',
+  data: {
+    labels: allMonths,
+    datasets: [{
+      label: 'Total Cost',
+      data: allTotal,
+      borderColor: '#1D9E75',
+      backgroundColor: 'rgba(29,158,117,0.08)',
+      fill: true, tension: 0.3,
+      pointBackgroundColor: [...Array(12).fill('#1D9E75'), '#0F6E56'],
+      pointRadius: [...Array(12).fill(3), 6]
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false},
+      tooltip:{ callbacks:{ label: ctx=>' Total: '+fmt(ctx.raw) } }
+    },
+    scales:{
+      x:{ ticks:{font:{size:10}, autoSkip:false, maxRotation:45}, grid:{display:false} },
+      y:{ ticks:{ callback: v=>'₹'+(v/100000).toFixed(1)+'L', font:{size:10} }, grid:{color:'rgba(128,128,128,0.1)'} }
+    }
+  }
+});
+</script>
